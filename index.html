@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Analizador Léxico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app">
+        <section class="top">
+            <div class="brand">
+                <div class="logo" aria-hidden="true"></div>
+                <div>
+                    <h1>Analizador Léxico</h1>
+                    <div class="sub">
+                        Ignora comentarios <span class="mono">//</span> y <span class="mono">/* */</span>, separa
+                        lexemas y genera la tabla <span class="mono">Lexema → Token</span>.
+                        Incluye vista previa del código sin comentarios, conteo por tokens y detección de errores.
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btnPrimary" id="btnAnalyze">▶ Analizar</button>
+                <button class="btn btnGhost" id="btnExample">✦ Ejemplo</button>
+                <button class="btn btnGhost" id="btnCopy">⎘ Copiar tokens</button>
+                <button class="btn btnGhost" id="btnClear">⟲ Limpiar</button>
+            </div>
+        </section>
+
+        <section class="grid">
+            <!-- Entrada -->
+            <section class="card">
+                <div class="cardHead">
+                    <div>
+                        <h2>Entrada</h2>
+                        <div class="hint">Pega tu código. Se ignoran comentarios, pero NO se altera el contenido dentro
+                            de strings.</div>
+                    </div>
+                    <div class="row" style="margin:0;">
+                        <span class="pill" id="pillTokens"><span class="dot"></span> Tokens: 0</span>
+                        <span class="pill" id="pillErrors"><span class="dot"></span> Errores: 0</span>
+                    </div>
+                </div>
+
+                <textarea id="code" spellcheck="false"></textarea>
+
+                <div class="legend">
+                    <span class="legendItem"><span class="badge">KW</span> palabra reservada</span>
+                    <span class="legendItem"><span class="badge">ID</span> identificador</span>
+                    <span class="legendItem"><span class="badge">INT/FLOAT</span> números</span>
+                    <span class="legendItem"><span class="badge">STR</span> string</span>
+                    <span class="legendItem"><span class="badge">OP</span> operador</span>
+                    <span class="legendItem"><span class="badge">DELIM</span> delimitador</span>
+                    <span class="legendItem"><span class="badge">ERROR</span> error léxico</span>
+                </div>
+            </section>
+
+            <!-- Salida -->
+            <section class="card">
+                <div class="cardHead" style="margin-bottom:12px;">
+                    <div style="width:100%">
+                        <h2>Salida</h2>
+                        <div class="hint">Filtro por lexema o token (ej.: <span class="mono">KW</span>, <span
+                                class="mono">if</span>, <span class="mono">==</span>, <span class="mono">FLOAT</span>).
+                        </div>
+                        <div style="margin-top:10px;">
+                            <input id="filter" type="text" placeholder="Buscar en tokens..." />
+                        </div>
+                        <div class="row" style="margin-top:10px">
+                            <span class="pill" id="pillPreview"><span class="dot good"></span> Vista previa: código sin
+                                comentarios</span>
+                            <span class="pill" id="pillSummary"><span class="dot"></span> Resumen</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="errorsBox" style="display:none;"></div>
+
+                <div class="wrapTable" style="max-height: 260px; overflow:auto; margin-bottom:10px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código sin comentarios</th>
+                            </tr>
+                        </thead>
+                        <tbody id="previewOut">
+                            <tr>
+                                <td class="small">Presiona <b>Analizar</b> para ver la salida.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="wrapTable" style="max-height: 340px; overflow:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:46%">Lexema</th>
+                                <th style="width:20%">Token</th>
+                                <th style="width:20%">Posición</th>
+                                <th style="width:14%">#</th>
+                            </tr>
+                        </thead>
+                        <tbody id="out">
+                            <tr>
+                                <td colspan="4" class="small">Presiona <b>Analizar</b> para generar tokens.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="small" id="summaryText" style="margin-top:10px;"></div>
+            </section>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
